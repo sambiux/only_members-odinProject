@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Only Members | Login</title>
+
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #06080f, #0d0f14, #141720);
+}
+
+.container {
+    width: 380px;
+    background: #141720;
+    border: 1px solid #1e2330;
+    border-radius: 16px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.container::before {
+    content: '';
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 180px;
+    height: 180px;
+    background: radial-gradient(circle, rgba(79,142,247,0.07) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: .5rem;
+    color: #e2e8f0;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    font-size: 1.6rem;
+}
+
+p {
+    text-align: center;
+    color: #5a6378;
+    margin-bottom: 2rem;
+    font-size: 0.875rem;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1.2rem;
+}
+
+label {
+    margin-bottom: .5rem;
+    font-weight: 500;
+    color: #8a95a8;
+    font-size: 0.8rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+input {
+    padding: .8rem 1rem;
+    background: #0d0f14;
+    border: 1px solid #2a3040;
+    border-radius: 8px;
+    font-size: 15px;
+    color: #e2e8f0;
+    transition: .2s;
+}
+
+input::placeholder {
+    color: #3f4a5c;
+}
+
+input:focus {
+    outline: none;
+    border-color: #4f8ef7;
+    box-shadow: 0 0 0 3px rgba(79, 142, 247, .1);
+}
+
+button {
+    width: 100%;
+    padding: .9rem;
+    border: none;
+    border-radius: 8px;
+    background: #4f8ef7;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .25s;
+    margin-top: 10px;
+    letter-spacing: 0.02em;
+}
+
+button:hover {
+    background: #3b7de8;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(79, 142, 247, .3);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+.footer {
+    margin-top: 1.5rem;
+    text-align: center;
+    color: #5a6378;
+    font-size: 0.85rem;
+}
+
+.footer a {
+    color: #a78bfa;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color .2s;
+}
+
+.footer a:hover {
+    color: #c4b5fd;
+}
+
+.logo {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.alert-error {
+    width: 100%;
+    background: #1f0f0f;
+    color: #f87171;
+    border: 1px solid #3f1515;
+    border-left: 3px solid #ef4444;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+    </style>
+*/
+</head>
+<body>
+
+<div class="container">
+
+    <div class="logo">
+        
+    </div>
+
+    <h1>Only Members</h1>
+    <p>Inicia sesión para continuar</p>
+
+    <% if (error) { %>
+    <div class="alert-error">
+        <%= error %>
+    </div>
+    <% } %>
+
+    <form action="/login" method="POST">
+
+        <div class="input-group">
+            <label>Email</label>
+            <input
+                type="email"
+                name="email"
+                placeholder="correo@ejemplo.com"
+                required
+            >
+        </div>
+
+        <div class="input-group">
+            <label>Contraseña</label>
+            <input
+                type="password"
+                name="password"
+                placeholder="********"
+                required
+            >
+        </div>
+
+        <button type="submit">
+            Iniciar sesión
+        </button>
+
+    </form>
+
+    <div class="footer">
+        ¿No tienes cuenta?
+        <a href="/register">Regístrate aquí</a>
+    </div>
+
+</div>
+
+</body>
+</html>

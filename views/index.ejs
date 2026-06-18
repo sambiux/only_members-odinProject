@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Only Members</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', Arial, sans-serif;
+}
+
+body {
+    background: #0d0f14;
+    color: #c9d1e0;
+}
+
+/* ── Nav ── */
+nav {
+    background: #0d0f14;
+    border-bottom: 1px solid #1e2330;
+    padding: 16px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #e2e8f0;
+    letter-spacing: -0.02em;
+}
+
+.links {
+    display: flex;
+    gap: 28px;
+}
+
+.links a {
+    color: #8a95a8;
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.links a:hover {
+    color: #c9d1e0;
+}
+
+.links a.active {
+    color: #4f8ef7;
+}
+
+/* ── Hero ── */
+.hero {
+    width: 90%;
+    max-width: 860px;
+    margin: 80px auto 60px;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 2.8rem;
+    font-weight: 600;
+    color: #e2e8f0;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    margin-bottom: 16px;
+}
+
+.hero p {
+    font-size: 1.05rem;
+    color: #8a95a8;
+    line-height: 1.7;
+    margin-bottom: 32px;
+}
+
+.hero a {
+    background: #4f8ef7;
+    color: white;
+    text-decoration: none;
+    padding: 13px 28px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    display: inline-block;
+    transition: background 0.2s;
+}
+
+.hero a:hover {
+    background: #3b7de8;
+}
+
+/* ── Comunidad ── */
+.continer-comunity {
+    margin-top: 3vh;
+}
+
+h2 {
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #5a6378;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+}
+
+/* ── Grid de mensajes ── */
+.container-messages {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto 60px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+}
+
+/* ── Cards ── */
+.card-message {
+    background: #141720;
+    border: 1px solid #1e2330;
+    border-left: 3px solid #a78bfa;
+    border-radius: 0 12px 12px 0;
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: border-color 0.2s;
+}
+
+.card-message:hover {
+    border-color: #2a3040;
+    border-left-color: #7c5fe6;
+}
+
+.card-message strong {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #a78bfa;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+Only Members
+</div>
+
+<div class="links">
+<a href="/register">Registro</a>
+<a href="/login">Login</a>
+</div>
+
+</nav>
+
+<section class="hero">
+
+<h1 id="element"></h1>
+
+<p>
+Share exclusive posts with registered members.
+</p>
+
+
+<a href="/register">
+begin
+</a>
+
+
+
+</section>
+
+<div class="continer-comunity">
+    <h2>publicaciones compartidas de la comunidad</h2>
+<div class="container-messages">
+    <% mensajes.forEach(mensaje => { %>
+        <div class="card-message">
+            <p>
+                
+                <strong>@<%= mensaje.nombre_usuario %></strong>
+            </p>
+            <p>
+                <%= mensaje.contenido %> 
+            </p>
+        </div>
+    <% }) %>
+</div>
+</div>
+
+
+<script src="https://unpkg.com/typed.js@3.0.0/dist/typed.umd.js"></script>
+
+  <!-- Setup and start animation! -->
+  <script>
+    var typed = new Typed('#element', {
+      strings: ['<i>Share</i> ideas.', 'interacts with others.'],
+      typeSpeed: 60,
+    });
+  </script>
+
+</body>
+</html>
